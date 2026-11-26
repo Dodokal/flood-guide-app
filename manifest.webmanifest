@@ -1,0 +1,19 @@
+{
+  "name": "Flood & Water Guide – Eastern Ethiopia",
+  "short_name": "Flood Guide",
+  "description": "Flood risk, heavy rain and groundwater guidance for eastern Ethiopian woredas, and flood reporting with GPS and photos. Works offline.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1F3B5C",
+  "lang": "en",
+  "categories": ["weather", "utilities", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
