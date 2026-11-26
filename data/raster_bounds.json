@@ -1,0 +1,141 @@
+{
+ "bounds": [
+  8.878015657586609,
+  41.68375822816115,
+  9.698389905807092,
+  43.10125152962203
+ ],
+ "per_layer": {
+  "rain_ssp245_2040": [
+   8.878015657586609,
+   41.68375822816115,
+   9.698389905807092,
+   43.10125152962203
+  ],
+  "rain_ssp245_2060": [
+   8.878015657586609,
+   41.68375822816115,
+   9.698389905807092,
+   43.10125152962203
+  ],
+  "rain_ssp585_2040": [
+   8.878015657586609,
+   41.68375822816115,
+   9.698389905807092,
+   43.10125152962203
+  ],
+  "rain_ssp585_2060": [
+   8.878015657586609,
+   41.68375822816115,
+   9.698389905807092,
+   43.10125152962203
+  ],
+  "current": [
+   8.878015657586609,
+   41.68375822816115,
+   9.698389905807092,
+   43.10125152962203
+  ],
+  "gw_potential": [
+   8.873175516893587,
+   41.6820308203216,
+   9.700561166448828,
+   43.10549000235213
+  ],
+  "gw_suitability": [
+   8.873175516893587,
+   41.6820308203216,
+   9.700561166448828,
+   43.10549000235213
+  ],
+  "gw_waterflood": [
+   8.873175516893587,
+   41.6820308203216,
+   9.700561166448828,
+   43.10549000235213
+  ],
+  "gw_decision": [
+   8.873175516893587,
+   41.6820308203216,
+   9.700561166448828,
+   43.10549000235213
+  ]
+ },
+ "gw_towns": [
+  {
+   "town": "Dire Dawa",
+   "catchment_km2": 555.2,
+   "wells": 261.0,
+   "high+very_high_gwp_km2": 316.6,
+   "of_which_flood_prone_pct": 51.7,
+   "B0_high_km2": 110.6,
+   "persistent_km2": 19.9,
+   "conditional_km2": 59.5,
+   "fragile_km2": 31.2,
+   "emergent_km2": 3.1,
+   "persistent_pct_of_B0_high": 18.0,
+   "median_min_to_settlement_B0_high": 4.1,
+   "median_min_to_town_B0_high": 34.1
+  },
+  {
+   "town": "Maya",
+   "catchment_km2": 1030.0,
+   "wells": 25.0,
+   "high+very_high_gwp_km2": 89.3,
+   "of_which_flood_prone_pct": 27.1,
+   "B0_high_km2": 213.3,
+   "persistent_km2": 5.5,
+   "conditional_km2": 186.0,
+   "fragile_km2": 21.8,
+   "emergent_km2": 63.4,
+   "persistent_pct_of_B0_high": 2.6,
+   "median_min_to_settlement_B0_high": 2.3,
+   "median_min_to_town_B0_high": 50.8
+  },
+  {
+   "town": "Kombolcha",
+   "catchment_km2": 223.1,
+   "wells": 1.0,
+   "high+very_high_gwp_km2": 10.8,
+   "of_which_flood_prone_pct": 11.9,
+   "B0_high_km2": 32.3,
+   "persistent_km2": 0.5,
+   "conditional_km2": 28.1,
+   "fragile_km2": 3.8,
+   "emergent_km2": 5.9,
+   "persistent_pct_of_B0_high": 1.4,
+   "median_min_to_settlement_B0_high": 1.8,
+   "median_min_to_town_B0_high": 38.6
+  },
+  {
+   "town": "Harar",
+   "catchment_km2": 2293.6,
+   "wells": 240.0,
+   "high+very_high_gwp_km2": 504.7,
+   "of_which_flood_prone_pct": 18.4,
+   "B0_high_km2": 680.4,
+   "persistent_km2": 113.5,
+   "conditional_km2": 499.9,
+   "fragile_km2": 66.9,
+   "emergent_km2": 96.4,
+   "persistent_pct_of_B0_high": 16.7,
+   "median_min_to_settlement_B0_high": 6.1,
+   "median_min_to_town_B0_high": 64.6
+  },
+  {
+   "town": "Jijiga",
+   "catchment_km2": 2843.6,
+   "wells": 34.0,
+   "high+very_high_gwp_km2": 328.2,
+   "of_which_flood_prone_pct": 65.7,
+   "B0_high_km2": 279.7,
+   "persistent_km2": 33.9,
+   "conditional_km2": 214.8,
+   "fragile_km2": 30.9,
+   "emergent_km2": 55.8,
+   "persistent_pct_of_B0_high": 12.1,
+   "median_min_to_settlement_B0_high": 8.3,
+   "median_min_to_town_B0_high": 97.0
+  }
+ ]
+}

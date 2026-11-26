@@ -1,0 +1,227 @@
+{
+ "_disclaimer": "Advisory guidance based on standard flood-risk-management practice and this study's hazard analysis. Not a substitute for site-specific engineering assessment, hydraulic modelling or local consultation.",
+ "tiers": [
+  {
+   "id": "critical",
+   "min": 60,
+   "label": "Critical",
+   "color": "#74142d",
+   "headline": "Immediate action required — majority of the woreda is highly flood-susceptible.",
+   "warning": [
+    "Establish or repair rain gauges and issue local warnings when daily rainfall is forecast above 30 mm (national flood threshold).",
+    "Pre-position evacuation routes, shelters and emergency stocks before the belg (Feb–May) and kiremt (Jun–Sep) rains.",
+    "Run community drills with kebele leaders; assign a named focal person per kebele.",
+    "Activate anticipatory action when a 25-year magnitude event is forecast (see Rainfall hazard tab)."
+   ],
+   "urban": [
+    "Halt new residential permits in mapped Very High zones; prioritise resettlement of informal settlements on flood-prone land.",
+    "Upgrade primary drainage to the 25-year design rainfall; desilt channels before each rainy season.",
+    "Protect and widen natural drainage lines and river buffers; remove encroaching structures.",
+    "Retrofit culverts and bridges to pass the design flow; add debris screens on ephemeral river crossings.",
+    "Install check dams and retention basins upstream of the built-up area."
+   ],
+   "agri": [
+    "Shift to raised-bed cultivation and contour bunds on all cropland in High/Very High zones.",
+    "Prioritise short-duration and flood-tolerant varieties; stagger planting to avoid total loss.",
+    "Protect wells and pumps with raised plinths — flooding silts and damages irrigation infrastructure.",
+    "Establish vegetative buffer strips along streams to slow runoff and trap sediment.",
+    "Enrol farmers in index-based insurance or a community savings (equb) flood fund."
+   ]
+  },
+  {
+   "id": "high",
+   "min": 35,
+   "label": "High",
+   "color": "#c52d1f",
+   "headline": "Substantial exposure — invest in drainage and early warning now.",
+   "warning": [
+    "Link the woreda to regional forecast products; disseminate warnings via extension agents and radio.",
+    "Map and publicise safe assembly points in the most exposed kebeles.",
+    "Track rainfall against the 30 mm threshold and log flood events to build a local record."
+   ],
+   "urban": [
+    "Apply flood-zone restrictions in new master-plan revisions; require drainage plans for new developments.",
+    "Programme annual drainage clearance before the rains.",
+    "Improve road-side drainage and cross-drainage on main access routes."
+   ],
+   "agri": [
+    "Promote contour ploughing, mulching and agroforestry on sloping land.",
+    "Introduce drainage furrows in low-lying plots; avoid planting in active floodways.",
+    "Diversify crops so a single flood event does not eliminate household income."
+   ]
+  },
+  {
+   "id": "moderate",
+   "min": 15,
+   "label": "Moderate",
+   "color": "#b4520c",
+   "headline": "Localised risk — focus on hotspots and prevention.",
+   "warning": [
+    "Identify the specific flood-prone kebeles rather than treating the whole woreda uniformly.",
+    "Include flood messaging in routine agricultural extension visits."
+   ],
+   "urban": [
+    "Maintain existing drainage; prevent solid-waste blockage of channels.",
+    "Screen new construction against the susceptibility map before approval."
+   ],
+   "agri": [
+    "Maintain field bunds and drainage outlets.",
+    "Conserve soil on slopes to reduce downstream runoff generation."
+   ]
+  },
+  {
+   "id": "low",
+   "min": 0,
+   "label": "Low",
+   "color": "#5c7482",
+   "headline": "Limited flood susceptibility — maintain watershed condition.",
+   "warning": [
+    "Monitor for change; wet-season rainfall is projected to increase across the area — see the SSP views on the Susceptibility tab."
+   ],
+   "urban": [
+    "Preserve natural drainage in any new development.",
+    "Avoid building in the few localised low-lying pockets."
+   ],
+   "agri": [
+    "Sustain soil and water conservation to protect downstream woredas.",
+    "This woreda may serve as a supply area when flood-affected woredas lose harvests."
+   ]
+  }
+ ],
+ "cities": {
+  "Dire Dawa": {
+   "match": [
+    "Dire Dawa urban",
+    "Dire Dawa rural"
+   ],
+   "context": "Dire Dawa sits on the ephemeral Dechatu River, which generates catastrophic flash floods — the 2006 event killed on the order of 200–256 people and displaced close to 20,000. Susceptibility is already high across the urban wards, and wettest-month rainfall over their flood-prone areas is projected to rise by about 30% by 2021–2040 (SSP2-4.5) and 58% by 2041–2060 (SSP5-8.5), with all three climate models agreeing on an increase.",
+   "urban": [
+    "Treat the Dechatu channel as the primary risk asset: maintain full conveyance capacity, remove encroachment, and inspect after every major event.",
+    "Prioritise Police Maret, Malka Jabti, Sabian and Kazira — 44–67% of their mapped area is already High/Very High, and wettest-month rainfall over these areas is projected to rise by more than 50% by 2041–2060 under SSP5-8.5.",
+    "Design urban drainage to the 25-year rainfall of 106 mm/day (regional pooled: 115 mm/day); check existing culverts against this depth.",
+    "Upstream catchment treatment (check dams, terracing, reforestation) to reduce peak flows reaching the city.",
+    "Flash-flood specific early warning: the hazard is sub-daily, so upstream rain gauges with automatic telemetry give the critical lead time."
+   ],
+   "agri": [
+    "Urban and peri-urban plots along the Dechatu should shift to flood-tolerant, quick-maturing vegetables that can be replanted after an event.",
+    "Raise well heads and pump housings above the historical flood mark.",
+    "Use the flood-recession window productively — plant immediately after floodwaters recede on deposited fertile silt.",
+    "Avoid capital-intensive perennial investment in the highest-susceptibility riverine strips."
+   ]
+  },
+  "Jijiga": {
+   "match": [
+    "Jigjiga town",
+    "Fafan"
+   ],
+   "context": "Jigjiga town is the most exposed urban area in this study — 81.5% of its mapped area is High/Very High under current conditions. Wettest-month rainfall over these areas is projected to rise by about 22% by 2021–2040 (SSP2-4.5) and 47% by 2041–2060 (SSP5-8.5); in the near term the climate models still disagree on the size of the increase here. The city rain gauge is currently non-functional and the disaster office relies solely on regional forecasts. Kebeles 17, 05, 04, 10 and 11 are locally identified as flood-prone.",
+   "urban": [
+    "URGENT: restore the city rain gauge. Without local observation there is no basis for local warning.",
+    "Because susceptibility is near-saturated, drainage capacity — not land-use zoning alone — is the binding constraint. Prioritise a city drainage master plan.",
+    "Focus first on kebeles 17, 05, 04, 10 and 11 as identified by the Disaster Risk Management Office.",
+    "Design to the 25-year rainfall of 124 mm/day (regional pooled: 115 mm/day) — the highest at-site value among the project cities.",
+    "Build Earth-Observation interpretation capacity in the DRM and planning offices; both reported having none.",
+    "Strengthen coordination between the DRM office and City Planning — currently reported as weak."
+   ],
+   "agri": [
+    "Farmers report distrust of existing warnings; pair any new advisory with visible accuracy tracking to rebuild credibility.",
+    "The Gu (Mar–May) and Karan (Jul–Sep) cropping calendars both fall inside flood seasons — advise planting windows that avoid peak-risk decades.",
+    "Promote raised beds and drainage furrows across peri-urban plots.",
+    "Deliver advisories face-to-face through development agents: two-thirds of surveyed farmers own no telephone."
+   ]
+  },
+  "Harar": {
+   "match": [
+    "Harari"
+   ],
+   "context": "The Harari woredas show low flood susceptibility (at most about 8% High/Very High) owing to their highland ridge position, although wettest-month rainfall is projected to rise there too (about 53% by 2041–2060 under SSP5-8.5). Note that the Harar rainfall record is a satellite-blended product, which tends to underestimate extremes — treat the rainfall values as conservative lower bounds.",
+   "urban": [
+    "Low susceptibility does not mean low rainfall hazard: 25-year daily rainfall is still 105 mm/day, and runoff generated here drains to lower woredas.",
+    "Protect the historic walled city (Jugol) drainage system; blocked historic channels concentrate flow.",
+    "Sofi and Erer show the highest values in the zone — target localised drainage there.",
+    "Manage runoff generation: upstream conservation here reduces downstream flooding in Dire Dawa and Fedis."
+   ],
+   "agri": [
+    "Steep-slope terracing and khat/coffee agroforestry retain soil and slow runoff.",
+    "Rainwater harvesting is well suited: high rainfall, low flood susceptibility.",
+    "Install a proper gauge to replace the satellite-blended record — the true extremes may be higher than modelled."
+   ]
+  },
+  "Maya": {
+   "match": [
+    "Haro Maya",
+    "Maya town"
+   ],
+   "context": "Haro Maya and Maya town show low flood susceptibility (3–5% High/Very High), mostly around the former lake bed and along drainage lines. The Haramaya station records the lowest extreme rainfall in the network (25-year: 81 mm/day). The dominant water issue here is availability and lake-basin management rather than flooding.",
+   "urban": [
+    "Maintain the low-risk status by preserving natural drainage in any campus or town expansion.",
+    "Monitor the few localised low-lying pockets rather than applying blanket measures."
+   ],
+   "agri": [
+    "Focus on water harvesting and storage rather than flood defence — this catchment's constraint is supply.",
+    "Groundwater-based irrigation is prominent here; protect recharge zones from sealing by urban expansion.",
+    "Soil and water conservation on slopes benefits downstream woredas more than Haro Maya itself.",
+    "Well-suited to serve as a supply area when flood-affected woredas lose harvests."
+   ]
+  },
+  "Babile": {
+   "match": [
+    "Babile (OR)",
+    "Babile town"
+   ],
+   "context": "Babile woreda has 5.9% of its mapped area (53 km²) in the High/Very High classes and Babile town 6.4%. Wettest-month rainfall over these areas is projected to rise by about 42% by 2041–2060 under SSP5-8.5, but in the near term the climate models agree on a clear increase over only about half of the zone. Preventive action now is far cheaper than remediation later.",
+   "urban": [
+    "Act preventively: incorporate the High/Very High zones of the susceptibility map into the next town master-plan revision before development commits land.",
+    "Keep settlement expansion out of the High/Very High zones and the drainage lines that feed them.",
+    "Establish basic drainage infrastructure now, sized for a wetter wet season rather than for past rainfall alone."
+   ],
+   "agri": [
+    "Babile's groundnut and fruit systems are vulnerable to waterlogging — introduce drainage furrows and raised beds ahead of the projected wetter wet season.",
+    "Agroforestry and contour bunding on the escarpment slopes reduce runoff generation.",
+    "Diversify away from single-season dependence given the projected increase in wet-season rainfall."
+   ]
+  }
+ },
+ "stations": {
+  "Dire Dawa": {
+   "note": "13 years of record. 4.5 days/year exceed the 30 mm flood threshold.",
+   "actions": [
+    "Use 106 mm/day (at-site) or 115 mm/day (regional pooled, recommended) as the 25-year urban drainage design depth.",
+    "The Dechatu is ephemeral and flashy — sub-daily intensity, not daily depth, drives the disaster. Install automatic telemetered gauges upstream for lead time.",
+    "Set a local warning trigger well below the design value; 30 mm/day already generates damaging runoff here."
+   ]
+  },
+  "Jijiga": {
+   "note": "13 years of record. 2.9 days/year exceed 30 mm — fewer events, but the highest magnitudes.",
+   "actions": [
+    "Highest at-site 25-year value in the network (124 mm/day). Design drainage accordingly.",
+    "URGENT: restore the non-functional city rain gauge; this station record cannot be extended without it.",
+    "Fewer but larger events means complacency risk — a quiet year is not evidence of safety."
+   ]
+  },
+  "Harar": {
+   "note": "12 years, satellite-blended product. 4.6 days/year exceed 30 mm.",
+   "actions": [
+    "Treat 105 mm/day as a conservative lower bound — satellite products underestimate extremes.",
+    "The regional pooled estimate (119 mm/day at 25 years) is the safer design basis here.",
+    "Install a physical gauge to replace the blended record."
+   ]
+  },
+  "Haramaya": {
+   "note": "12 years of record. 4.8 days/year exceed 30 mm — the most frequent threshold crossings.",
+   "actions": [
+    "Lowest extreme magnitudes in the network (81 mm/day at 25 years) but the most frequent moderate events.",
+    "Frequent moderate rainfall favours water harvesting infrastructure over flood defence.",
+    "Suited as a reference station for the highland catchments."
+   ]
+  },
+  "Bisidimo": {
+   "note": "22 years — the longest record in the network, and the anchor for regional estimates.",
+   "actions": [
+    "Highest at-site long-return-period values (136 mm/day at 25 years); its length makes these the most reliable.",
+    "Protect and continue this record — it carries disproportionate weight in the regional analysis.",
+    "Use as the benchmark station when validating future projections."
+   ]
+  }
+ }
+}
