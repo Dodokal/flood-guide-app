@@ -1,5 +1,5 @@
 /* Service worker: keeps the app and the dashboard data available offline. */
-const SHELL = "fwg-shell-v2";
+const SHELL = "fwg-shell-v3";
 const DATAC = "fwg-data-v1";
 const TILES = "fwg-tiles-v1";
 const SHELL_FILES = [

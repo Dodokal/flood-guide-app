@@ -3,14 +3,16 @@
 (function () {
 "use strict";
 const DATA = new URL("data/", location.href).href;
-const VERSION = "1.0.1";
-const LS = { lang: "fwg_lang", reporter: "fwg_reporter" };
+const VERSION = "1.1.0";
+const LS = { lang: "fwg_lang", reporter: "fwg_reporter", last: "fwg_last" };
 let LANG = localStorage.getItem(LS.lang) || "";
 let WOR = null, STATS = null, RB = null, REC = null, CENT = {};
 const view = document.getElementById("view");
 const barTitle = document.getElementById("bartitle");
 const backBtn = document.getElementById("back");
 const langBtn = document.getElementById("langbtn");
+const brand = document.getElementById("brand");
+const nav = document.getElementById("nav");
 
 /* ---------- helpers ---------- */
 function t(k, vars) {
@@ -31,8 +33,17 @@ const ICON = {
   info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
   gps: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',
   cam: '<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
-  share: '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></svg>'
+  share: '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></svg>',
+  shield: '<svg viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>',
+  cal: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  phone: '<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
+  chev: '<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>',
+  rain: '<svg viewBox="0 0 24 24"><path d="M7 15a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.3 1.6A3.8 3.8 0 0 1 17.5 15z"/><path d="M8 18.5 7 21M12 18.5 11 21M16 18.5 15 21"/></svg>',
+  sun: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>',
+  bag: '<svg viewBox="0 0 24 24"><rect x="4" y="7.5" width="16" height="13" rx="2"/><path d="M9 7.5V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2.5M4 12.5h16"/></svg>'
 };
+/* National emergency short numbers (police 991, Red Cross ambulance 907, fire 939). */
+const EMERGENCY = [["991", "emerg_police"], ["907", "emerg_amb"], ["939", "emerg_fire"]];
 
 /* ---------- data ---------- */
 async function loadData() {
@@ -92,11 +103,20 @@ function seasonNow(d) { const m = (d || new Date()).getMonth() + 1; return (m >=
 function setBar(title, sub, back) {
   barTitle.innerHTML = esc(title) + (sub ? "<small>" + esc(sub) + "</small>" : "");
   backBtn.classList.toggle("hidden", !back);
+  brand.classList.toggle("hidden", !!back);
+  document.getElementById("langcode").textContent = t("_short");
   backBtn.setAttribute("aria-label", t("back"));
   langBtn.setAttribute("aria-label", t("lang"));
   document.documentElement.lang = LANG || "en";
 }
 backBtn.onclick = () => { if (history.length > 1) history.back(); else go("#/"); };
+nav.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+function setNav(p) {
+  nav.classList.toggle("hidden", !LANG || p === "lang" || !WOR);
+  for (const k of ["home", "area", "maps", "safety", "report"]) document.getElementById("nv_" + k).textContent = t("nav_" + k);
+  const on = { "": "home", area: "area", maps: "maps", safety: "safety", report: "report", saved: "report" }[p] || "";
+  nav.querySelectorAll("[data-nav]").forEach(b => { const a = b.dataset.nav === on; b.classList.toggle("on", a); if (a) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+}
 langBtn.onclick = () => go("#/lang");
 function go(h) { if (location.hash === h) route(); else location.hash = h; }
 window.addEventListener("hashchange", route);
@@ -112,6 +132,7 @@ function route() {
   const cut = pathPart.indexOf("/");
   const p = cut < 0 ? pathPart : pathPart.slice(0, cut);
   const arg = cut < 0 ? "" : decodeURIComponent(pathPart.slice(cut + 1));
+  setNav(p);
   if (!LANG || p === "lang") return viewLang();
   if (!WOR) return;
   const q = new URLSearchParams(raw.split("?")[1] || "");
@@ -120,6 +141,7 @@ function route() {
   if (p === "maps") return viewMaps(q.get("w"));
   if (p === "report") return viewReport();
   if (p === "saved") return viewSaved();
+  if (p === "safety") return viewSafety();
   if (p === "about") return viewAbout();
   return viewHome();
 }
@@ -137,18 +159,70 @@ function viewLang() {
 function viewHome() {
   setBar(t("app_name"), t("app_sub"), false);
   const s = seasonNow();
-  view.innerHTML =
-    '<div class="card season"><p><b>' + esc(t("season_now")) + ":</b> " + esc(t("season_" + s)) + '</p><p class="muted" style="margin:0">' + esc(t("season_tip_" + s)) + "</p></div>" +
-    '<div class="tiles">' +
-    tile("#/area", ICON.pin, t("home_area"), t("home_area_d")) +
-    tile("#/maps", ICON.map, t("home_maps"), t("home_maps_d")) +
-    tile("#/report", ICON.flood, t("home_report"), t("home_report_d"), "red") +
-    tile("#/saved", ICON.list, t("home_saved"), "") +
-    tile("#/about", ICON.info, t("home_about"), "") + "</div>";
+  const last = localStorage.getItem(LS.last);
+  let h = '<div class="hero"><p>' + esc(t("home_tag")) + "</p></div>";
+  // 1. My area – primary entry
+  if (last && STATS.stats[last]) {
+    const meta = STATS.meta[last] || {}, hv = hvhOf(last), tr = tierOf(hv);
+    h += '<div class="card areacard"><span class="eyebrow">' + esc(t("home_your_area")) + '</span><p class="aname">' + esc(displayName(last)) + '</p><p class="areg">' + esc(t(REGION_KEY[meta.region] || meta.region || "")) + "</p>" +
+      '<p><span class="badge" style="background:' + tr.color + '">' + esc(t("tier_" + tr.id)) + "</span></p><p>" + esc(t("hvh_line", { p: fmt(hv), a: km((STATS.stats[last] || {}).hvh_km2) })) + "</p>" +
+      '<p class="note" style="margin:0">' + esc(t("home_area_note")) + "</p>" +
+      '<div class="row"><button class="btn" data-go="#/area/' + esc(encodeURIComponent(last)) + '">' + esc(t("open")) + '</button><button class="btn ghost" data-go="#/area">' + esc(t("change")) + "</button></div></div>";
+  } else {
+    h += '<div class="card areacard"><div class="cardhead"><span class="ic">' + ICON.pin + '</span><h3>' + esc(t("home_area")) + "</h3></div><p>" + esc(t("home_area_none")) + "</p>" +
+      '<button class="btn" id="gps">' + ICON.gps.replace("<svg", '<svg style="width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.2"') + esc(t("use_location")) + "</button>" +
+      '<p id="gpsmsg" class="muted" style="margin:8px 0 0"></p><button class="btn ghost" data-go="#/area" style="margin-top:10px">' + esc(t("choose_list")) + "</button></div>";
+  }
+  // 2. Season with a simple year strip (Ethiopian seasons, October to September)
+  const order = ["bega", "belg", "kiremt"];
+  const mon = new Date().getMonth() + 1, idx = (mon - 10 + 12) % 12;
+  const range = (k) => { const m = t("season_" + k).match(/\(([^)]+)\)/); return m ? m[1] : ""; };
+  h += '<div class="card season"><div class="cardhead"><span class="ic">' + ICON.cal + "</span><h3>" + esc(t("season_now")) + ": " + esc(t("season_" + s).replace(/\s*\([^)]*\)/, "")) + "</h3></div>" +
+    '<p class="muted" style="margin:0">' + esc(t("season_tip_" + s)) + "</p>" +
+    '<div class="strip" aria-hidden="true">' + order.map(k => '<div class="s-' + k + (k === s ? " cur" : "") + '">' + esc(t("ss_" + k)) + "</div>").join("") +
+    '<div class="nowmk" style="left:' + ((idx + 0.5) / 12 * 100).toFixed(1) + '%"></div></div>' +
+    '<div class="stripl" aria-hidden="true">' + order.map(k => "<span>" + esc(range(k)).replace(/–/g, "–\u200b") + "</span>").join("") + "</div></div>";
+  // 3. Maps and reporting
+  h += '<div class="grid2">' + tile2("#/maps", ICON.map, t("home_maps"), t("home_maps_d")) + tile2("#/report", ICON.flood, t("home_report"), t("home_report_d"), "red") + "</div>";
+  // 4. Flood safety with emergency numbers
+  h += '<div class="card"><div class="cardhead"><span class="ic" style="background:#A33A2A">' + ICON.shield + "</span><h3>" + esc(t("home_safety")) + '</h3></div><p class="muted" style="margin:0 0 2px">' + esc(t("home_safety_d")) + "</p>" +
+    '<button class="btn ghost" data-go="#/safety" style="margin-top:10px">' + esc(t("open")) + "</button>" +
+    '<div class="calls">' + EMERGENCY.map(e => '<a class="call" href="tel:' + e[0] + '"><b>' + e[0] + "</b><span>" + esc(t(e[1]).split(" (")[0]) + "</span></a>").join("") + "</div></div>";
+  // 5. Less frequent
+  h += '<ul class="minor"><li><button data-go="#/saved">' + ICON.list + '<span class="grow">' + esc(t("home_saved")) + '</span><span class="cnt hidden" id="cnt"></span>' + ICON.chev.replace("<svg", '<svg class="chev"') + "</button></li>" +
+    '<li><button data-go="#/about">' + ICON.info + '<span class="grow">' + esc(t("home_about")) + "</span>" + ICON.chev.replace("<svg", '<svg class="chev"') + "</button></li></ul>";
+  view.innerHTML = h;
   view.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+  const g = view.querySelector("#gps"); if (g) g.onclick = () => locate(view.querySelector("#gpsmsg"));
+  dbAll().then(rs => { const c = view.querySelector("#cnt"); if (c && rs.length) { c.textContent = rs.length; c.classList.remove("hidden"); } }).catch(() => {});
 }
-function tile(href, icon, title, desc, cls) {
-  return '<button class="tile ' + (cls || "") + '" data-go="' + href + '"><span class="ic">' + icon + '</span><span><span class="tt">' + esc(title) + "</span>" + (desc ? '<span class="td">' + esc(desc) + "</span>" : "") + "</span></button>";
+function tile2(href, icon, title, desc, cls) {
+  return '<button class="tile2 ' + (cls || "") + '" data-go="' + href + '"><span class="ic">' + icon + '</span><span><span class="tt">' + esc(title) + "</span>" + (desc ? '<span class="td">' + esc(desc) + "</span>" : "") + "</span></button>";
+}
+function locate(m) {
+  m.textContent = t("locating");
+  if (!navigator.geolocation) { m.textContent = t("loc_fail"); return; }
+  navigator.geolocation.getCurrentPosition(p => {
+    const w = woredaAt(p.coords.latitude, p.coords.longitude);
+    sessionStorage.setItem("fwg_outside", w.inside ? "" : "1");
+    go("#/area/" + encodeURIComponent(w.name));
+  }, () => { m.textContent = t("loc_fail"); }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
+}
+
+/* ---------- flood safety ---------- */
+function viewSafety() {
+  setBar(t("home_safety"), "", true);
+  const sec = (icon, title, keys, col) => '<div class="card"><div class="cardhead"><span class="ic"' + (col ? ' style="background:' + col + '"' : "") + ">" + icon + "</span><h3>" + esc(title) + '</h3></div><ul class="acts">' + keys.map(k => "<li>" + esc(t(k)) + "</li>").join("") + "</ul></div>";
+  view.innerHTML =
+    '<div class="card"><div class="cardhead"><span class="ic" style="background:#A33A2A">' + ICON.phone + "</span><h3>" + esc(t("emerg_h")) + "</h3></div>" +
+    EMERGENCY.map(e => '<a class="callrow" href="tel:' + e[0] + '"><span class="ic">' + ICON.phone + '</span><span class="grow">' + esc(t(e[1])) + "</span><b>" + e[0] + "</b></a>").join("") +
+    '<p class="muted" style="margin:10px 0 0">' + esc(t("emerg_note")) + "</p></div>" +
+    sec(ICON.sun, t("safe_before"), ["act_route", "sb_bag", "act_drain", "act_raise", "act_warn"]) +
+    sec(ICON.rain, t("safe_during"), ["sw_move", "sw_help", "sw_dry", "act_cross", "sw_power", "sw_listen"], "#A33A2A") +
+    sec(ICON.shield, t("safe_after"), ["sa_return", "sa_water", "sa_kids", "sa_walls", "act_report"]) +
+    '<button class="btn" data-go="#/report">' + ICON.flood.replace("<svg", '<svg style="width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2"') + esc(t("home_report")) + "</button>" +
+    '<p class="note" style="margin-top:14px">' + esc(t("safe_note")) + "</p>";
+  view.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 }
 
 /* ---------- area list ---------- */
@@ -175,15 +249,7 @@ function viewAreaList() {
   };
   draw("");
   view.querySelector("#q").oninput = (e) => draw(e.target.value);
-  view.querySelector("#gps").onclick = () => {
-    const m = view.querySelector("#gpsmsg"); m.textContent = t("locating");
-    if (!navigator.geolocation) { m.textContent = t("loc_fail"); return; }
-    navigator.geolocation.getCurrentPosition(p => {
-      const w = woredaAt(p.coords.latitude, p.coords.longitude);
-      sessionStorage.setItem("fwg_outside", w.inside ? "" : "1");
-      go("#/area/" + encodeURIComponent(w.name));
-    }, () => { m.textContent = t("loc_fail"); }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
-  };
+  view.querySelector("#gps").onclick = () => locate(view.querySelector("#gpsmsg"));
 }
 
 /* ---------- woreda guide ---------- */
@@ -193,6 +259,7 @@ function viewWoreda(name) {
   const meta = STATS.meta[name] || {};
   setBar(displayName(name), t(REGION_KEY[meta.region] || meta.region || "") + (meta.zone && meta.zone !== meta.region ? " · " + meta.zone : ""), true);
   const outside = sessionStorage.getItem("fwg_outside") === "1"; sessionStorage.removeItem("fwg_outside");
+  try { localStorage.setItem(LS.last, name); } catch (e) {}
   const c = s.Current || {}, hvh = hvhOf(name), tr = tierOf(hvh);
   const vals = [c["Very Low"], c["Low"], c["Moderate"], c["High"], c["Very High"]].map(v => v || 0);
   const st = nearestStation(name);

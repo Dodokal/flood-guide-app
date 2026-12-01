@@ -19,10 +19,18 @@
 <body>
 <header id="bar">
   <button id="back" class="iconbtn hidden" type="button" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <img id="brand" src="icons/icon-192.png" alt="" width="42" height="42">
   <h1 id="bartitle">Flood &amp; Water Guide</h1>
-  <button id="langbtn" class="iconbtn" type="button" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></button>
+  <button id="langbtn" class="iconbtn langpill" type="button" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span id="langcode">EN</span></button>
 </header>
 <main id="view"><p class="muted">Loading…</p></main>
+<nav id="nav" class="hidden" aria-label="Main">
+  <button type="button" data-nav="home" data-go="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><span id="nv_home">Home</span></button>
+  <button type="button" data-nav="area" data-go="#/area"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="nv_area">My area</span></button>
+  <button type="button" data-nav="maps" data-go="#/maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span id="nv_maps">Maps</span></button>
+  <button type="button" data-nav="safety" data-go="#/safety"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span id="nv_safety">Safety</span></button>
+  <button type="button" data-nav="report" data-go="#/report" class="nred"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2 0 2-1.5 4.5-1.5S10 15 12 15s2.5-1.5 4.5-1.5S19 15 21 15"/><path d="M3 19c2 0 2-1.5 4.5-1.5S10 19 12 19s2.5-1.5 4.5-1.5S19 19 21 19"/><path d="M12 3s-4 4.4-4 7a4 4 0 0 0 8 0c0-2.6-4-7-4-7z"/></svg><span id="nv_report">Report</span></button>
+</nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>This app needs JavaScript.</noscript>
 <script src="vendor/leaflet/leaflet.js"></script>
