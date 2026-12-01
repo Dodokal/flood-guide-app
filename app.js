@@ -3,7 +3,7 @@
 (function () {
 "use strict";
 const DATA = new URL("data/", location.href).href;
-const VERSION = "1.1.0";
+const VERSION = "1.1.1";
 const LS = { lang: "fwg_lang", reporter: "fwg_reporter", last: "fwg_last" };
 let LANG = localStorage.getItem(LS.lang) || "";
 let WOR = null, STATS = null, RB = null, REC = null, CENT = {};
@@ -562,7 +562,19 @@ async function start() {
   try { await loadData(); }
   catch (e) { setBar(t("app_name"), t("app_sub"), false); view.innerHTML = '<div class="card"><p>' + esc(t("data_fail")) + "</p></div>"; return; }
   route();
-  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    // When a new version is published, show it straight away (but never in the middle of a report form)
+    const hadController = !!navigator.serviceWorker.controller;
+    let done = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || done) return; done = true;
+      if (location.hash.startsWith("#/report")) toast(t("update_ready"), 6000); else location.reload();
+    });
+    navigator.serviceWorker.register("sw.js").then((reg) => {
+      reg.update().catch(() => {});
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
+    }).catch(() => {});
+  }
 }
 start();
 })();

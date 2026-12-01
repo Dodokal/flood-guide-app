@@ -553,6 +553,7 @@ so: {
 
 /* v1.1 – home redesign, bottom navigation and flood-safety guide */
 Object.assign(I18N.en, {
+ update_ready: "Update ready – it will show next time you open the app.",
  _short: "EN",
  nav_home: "Home", nav_area: "My area", nav_maps: "Maps", nav_safety: "Safety", nav_report: "Report",
  home_tag: "Know your area's flood risk. Be ready before the rains.",
@@ -580,6 +581,7 @@ Object.assign(I18N.en, {
  safe_note: "General flood-safety advice. In an emergency, always follow the local authorities."
 });
 Object.assign(I18N.om, {
+ update_ready: "Fooyya'iinsi qophaa'eera – yeroo itti aanu appii yoo bantan mul'ata.",
  _short: "OM",
  nav_home: "Mana", nav_area: "Naannoo koo", nav_maps: "Kaartaa", nav_safety: "Nageenya", nav_report: "Gabaasi",
  home_tag: "Balaa lolaa naannoo keessanii beekaa. Rooba dura qophaa'aa.",
@@ -607,6 +609,7 @@ Object.assign(I18N.om, {
  safe_note: "Gorsa nageenya lolaa waliigalaa. Yeroo balaa, yeroo hunda abbootii taayitaa naannoo hordofaa."
 });
 Object.assign(I18N.am, {
+ update_ready: "ማሻሻያ ዝግጁ ነው – መተግበሪያውን በሚቀጥለው ጊዜ ሲከፍቱ ይታያል።",
  _short: "አማ",
  nav_home: "መነሻ", nav_area: "አካባቢዬ", nav_maps: "ካርታ", nav_safety: "ደህንነት", nav_report: "ሪፖርት",
  home_tag: "የአካባቢዎን የጎርፍ ስጋት ይወቁ። ከዝናብ በፊት ይዘጋጁ።",
@@ -634,6 +637,7 @@ Object.assign(I18N.am, {
  safe_note: "አጠቃላይ የጎርፍ ደህንነት ምክር ነው። በአደጋ ጊዜ ሁልጊዜ የአካባቢውን ባለሥልጣናት ይከተሉ።"
 });
 Object.assign(I18N.so, {
+ update_ready: "Cusboonaysiin waa diyaar – waxay muuqan doontaa marka xigta ee aad furto app-ka.",
  _short: "SO",
  nav_home: "Hoyga", nav_area: "Deegaanka", nav_maps: "Khariidad", nav_safety: "Badbaado", nav_report: "Soo sheeg",
  home_tag: "Ogow khatarta daadka ee deegaankaaga. Diyaar garow roobka ka hor.",

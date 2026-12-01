@@ -1,5 +1,5 @@
 /* Service worker: keeps the app and the dashboard data available offline. */
-const SHELL = "fwg-shell-v3";
+const SHELL = "fwg-shell-v4";
 const DATAC = "fwg-data-v1";
 const TILES = "fwg-tiles-v1";
 const SHELL_FILES = [
@@ -17,9 +17,10 @@ const TILE_MAX = 600;
 
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
-    await (await caches.open(SHELL)).addAll(SHELL_FILES);
+    // cache: "reload" skips the browser's HTTP cache, so a new version never stores old files
+    await (await caches.open(SHELL)).addAll(SHELL_FILES.map((u) => new Request(u, { cache: "reload" })));
     const d = await caches.open(DATAC);
-    await Promise.all(DATA_FILES.map((u) => d.add(u).catch(() => null)));
+    await Promise.all(DATA_FILES.map((u) => d.add(new Request(u, { cache: "reload" })).catch(() => null)));
     self.skipWaiting();
   })());
 });
